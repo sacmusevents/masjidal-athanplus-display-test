@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=81">
+  <link rel="stylesheet" href="css/style.css?v=82">
 </head>
 <body>
   <!-- Iqamah / Jumu'ah / Duha reminder: countdown, then the name (📵 under an Iqamah) with a chime -->
@@ -65,7 +65,6 @@
     <button id="dhikrSee" class="dhikr-see" type="button" hidden aria-pressed="true">Make solid</button>
   </div>
 
-  <div style="text-align:center;font-size:.85em;padding:.3em;color:var(--text2)">TEST · 59b15cc · <a target="_top" href="./">Classic</a> · <a target="_top" href="./?palette=stone">Classic + Stone</a> · <a target="_top" href="./previews/distance.html">Distance</a> · <a target="_top" href="./previews/">XL</a> · Sample layouts</div>
   <header class="top">
     <h1 id="pageTitle" class="page-title" hidden></h1>
     <div class="chips">
@@ -137,6 +136,10 @@
 
   <section id="settings" class="panel card" hidden aria-labelledby="settingsTitle">
     <h2 id="settingsTitle">Settings</h2>
+    <div class="view-options">
+      <label>Display layout<select id="layoutPick"><option value="classic">Classic</option><option value="distance">Distance</option><option value="xl">Distance XL</option></select></label>
+      <label>Color palette<select id="palettePick"><option value="original">Original</option><option value="stone">TV Stone</option><option value="sage">Sage</option><option value="slate">Slate</option></select></label>
+    </div>
     <div class="settings-grid">
       <label class="range-row">
         <span><strong>Volume</strong> <output id="volOut">80%</output></span>
@@ -291,16 +294,16 @@
 
   <footer class="foot">
     <span id="footSource">Schedule: Masjidal (masjid ID <span id="footId"></span>)</span>
-    <span id="footUpdated"></span>
+    <span>TEST · 44bd5b0</span><span id="footUpdated"></span>
   </footer>
 
-  <script src="js/config.js?v=81"></script>
-  <script src="js/masjid.js?v=81"></script>
-  <script src="js/core.js?v=81"></script>
-  <script src="js/data.js?v=81"></script>
-  <script src="js/audio-store.js?v=81"></script>
-  <script src="js/audio-engine.js?v=81"></script>
-  <script src="js/idle.js?v=81"></script>
-  <script src="js/app.js?v=81"></script>
+  <script src="js/config.js?v=82"></script>
+  <script src="js/masjid.js?v=82"></script>
+  <script src="js/core.js?v=82"></script>
+  <script src="js/data.js?v=82"></script>
+  <script src="js/audio-store.js?v=82"></script>
+  <script src="js/audio-engine.js?v=82"></script>
+  <script src="js/idle.js?v=82"></script>
+  <script src="js/app.js?v=82"></script>
 </body>
 </html>

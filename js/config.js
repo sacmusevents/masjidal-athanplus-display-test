@@ -24,7 +24,7 @@
   // Public, unauthenticated Masjidal endpoints (CORS enabled, no API key).
   API_RANGE: 'https://masjidal.com/api/v1/time/range',
   WIDGET_MONTHLY: 'https://timing.athanplus.com/masjid/widgets/monthly',
-  SNAPSHOT_URL: 'data/schedule.json',  // built by the GitHub Action for the default masjid only
+  SNAPSHOT_URL: '/masjidal-athanplus-display/data/schedule.json',  // built by the GitHub Action for the default masjid only
 
   // Athan recordings, hosted in this repo (assets/athan/). The page plays the one chosen
   // under Athan settings (ATHAN_DEFAULT until someone changes it). The chosen file is
