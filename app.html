@@ -9,7 +9,7 @@
     try { var tn = localStorage.getItem('athan-test.themeNow');
       var t = (JSON.parse(localStorage.getItem('athan-test.settings.v1') || '{}') || {}).theme;
       var dark = tn ? tn === 'dark' : (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches));
-      if (dark) document.documentElement.classList.add('dark'); } catch (e) {}</script>
+      if (new URLSearchParams(location.search).get("palette")==="stone") document.documentElement.classList.add("stone"); else if (dark) document.documentElement.classList.add('dark'); } catch (e) {}</script>
   <meta name="description" content="Free Masjidal / AthanPlus prayer-time display for any masjid: live Adhan and Iqamah times, countdown and automatic Athan. Works on phones, tablets and TVs.">
   <meta name="robots" content="noindex"><title>TEST · Masjidal / AthanPlus Prayer Times &amp; Athan Display</title>
   <meta name="keywords" content="Masjidal, AthanPlus, Athan Plus, masjid prayer times, mosque prayer times, iqamah times, adhan, athan, azan, salah times, masjid TV display, mosque display screen, prayer time screen, Jumuah, GitHub Pages">
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=80">
+  <link rel="stylesheet" href="css/style.css?v=81">
 </head>
 <body>
   <!-- Iqamah / Jumu'ah / Duha reminder: countdown, then the name (📵 under an Iqamah) with a chime -->
@@ -65,7 +65,7 @@
     <button id="dhikrSee" class="dhikr-see" type="button" hidden aria-pressed="true">Make solid</button>
   </div>
 
-  <div style="text-align:center;font-size:.85em;padding:.3em;color:var(--text2)">TEST · 4a65a40 &nbsp; <a target="_top" href="./previews/distance.html">Distance</a> · <a target="_top" href="./previews/">XL</a> · Sample layouts</div>
+  <div style="text-align:center;font-size:.85em;padding:.3em;color:var(--text2)">TEST · 59b15cc · <a target="_top" href="./">Classic</a> · <a target="_top" href="./?palette=stone">Classic + Stone</a> · <a target="_top" href="./previews/distance.html">Distance</a> · <a target="_top" href="./previews/">XL</a> · Sample layouts</div>
   <header class="top">
     <h1 id="pageTitle" class="page-title" hidden></h1>
     <div class="chips">
@@ -294,13 +294,13 @@
     <span id="footUpdated"></span>
   </footer>
 
-  <script src="js/config.js?v=80"></script>
-  <script src="js/masjid.js?v=80"></script>
-  <script src="js/core.js?v=80"></script>
-  <script src="js/data.js?v=80"></script>
-  <script src="js/audio-store.js?v=80"></script>
-  <script src="js/audio-engine.js?v=80"></script>
-  <script src="js/idle.js?v=80"></script>
-  <script src="js/app.js?v=80"></script>
+  <script src="js/config.js?v=81"></script>
+  <script src="js/masjid.js?v=81"></script>
+  <script src="js/core.js?v=81"></script>
+  <script src="js/data.js?v=81"></script>
+  <script src="js/audio-store.js?v=81"></script>
+  <script src="js/audio-engine.js?v=81"></script>
+  <script src="js/idle.js?v=81"></script>
+  <script src="js/app.js?v=81"></script>
 </body>
 </html>
