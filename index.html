@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F4F8">
+  <script>/* dark mode before first paint: use the look the app last resolved (athan-test.themeNow); for Auto that
+     tracks the masjid's sunrise/Maghrib. Fall back to the saved setting, then the device, on a first-ever load. */
+    try { var tn = localStorage.getItem('athan-test.themeNow');
+      var t = (JSON.parse(localStorage.getItem('athan-test.settings.v1') || '{}') || {}).theme;
+      var dark = tn ? tn === 'dark' : (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches));
+      if (dark) document.documentElement.classList.add('dark'); } catch (e) {}</script>
+  <meta name="description" content="Free Masjidal / AthanPlus prayer-time display for any masjid: live Adhan and Iqamah times, countdown and automatic Athan. Works on phones, tablets and TVs.">
+  <meta name="robots" content="noindex"><title>TEST · Masjidal / AthanPlus Prayer Times &amp; Athan Display</title>
+  <meta name="keywords" content="Masjidal, AthanPlus, Athan Plus, masjid prayer times, mosque prayer times, iqamah times, adhan, athan, azan, salah times, masjid TV display, mosque display screen, prayer time screen, Jumuah, GitHub Pages">
+  <meta property="og:title" content="Masjidal / AthanPlus Prayer Times &amp; Athan Display">
+  <meta property="og:description" content="Show any Masjidal / AthanPlus masjid's Adhan and Iqamah times on a TV, tablet or phone, with a countdown and automatic Athan. Free, no install.">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <!--
+    Masjidal / AthanPlus Prayer Times & Athan Display — https://github.com/sacmusevents/masjidal-athanplus-display
+    index.html is a thin outer frame. It never reloads itself, so it can hold full screen
+    (and the browser's sound permission) while the app inside it (app.html) is reloaded by
+    the watchdog or "Refresh page". The app talks to this frame for full screen, the
+    address bar and the tab title (see SHELL in js/app.js). Opening app.html directly
+    also works, just without full screen surviving reloads.
+  -->
+  <style>
+    html, body { margin: 0; height: 100%; background: #F5F4F8; overflow: hidden; overscroll-behavior: none; }
+    html.dark, html.dark body { background: #0E0F13; }
+    iframe { position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: 0; display: block; }
+  </style>
+</head>
+<body>
+  <script>
+    window.ATHAN_SHELL = true;
+    (function () {
+      // Normal load: boot the app...
+      var f = document.createElement('iframe');
+      f.title = 'Prayer times and Athan';
+      f.setAttribute('allow', 'autoplay; fullscreen; screen-wake-lock');
+      f.setAttribute('allowfullscreen', '');
+      f.src = 'app.html' + location.search + location.hash; // ?masjid=, ?tz=, ?title=, ?now= pass through
+      f.onload = function () { try { f.contentWindow.focus(); } catch (e) { /* ignore */ } }; // keys and TV remotes reach the app
+      document.body.appendChild(f);
+
+    })();
+  </script>
+  <noscript>This page needs JavaScript to show the prayer times.</noscript>
+</body>
+</html>
